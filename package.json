@@ -1,0 +1,42 @@
+{
+  "name": "convert-desk",
+  "version": "1.0.0",
+  "description": "Desktop and Android workspace for file conversion, calculations and notes",
+  "author": "ConvertDesk contributors",
+  "private": true,
+  "type": "module",
+  "main": "desktop/main.cjs",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test",
+    "desktop": "npm run build && electron .",
+    "package:win": "npm run build && electron-builder --win --publish never",
+    "package:mac": "npm run build && electron-builder --mac --publish never",
+    "android:sync": "npm run build && cap sync android"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/share": "^9.0.3",
+    "exceljs": "^4.4.0",
+    "jszip": "^3.10.2",
+    "mammoth": "^1.13.1",
+    "marked": "^18.4.4",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "turndown": "^7.2.5",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.1",
+    "@napi-rs/canvas": "^1.2.1",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "vite": "^8.4.6"
+  }
+}
