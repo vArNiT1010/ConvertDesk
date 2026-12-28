@@ -216,3 +216,32 @@ body, :root { background: var(--canvas); color: var(--ink); }
   .notes-layout { grid-template-columns: minmax(0, 1fr); }
   .panel { padding: 15px; }
 }
+
+/* Short, responsive feedback keeps interaction comfortable on every platform. */
+@media (prefers-reduced-motion: no-preference) {
+  .card .tool-icon, .card-arrow, .nav-item svg, .keypad button,
+  .dropzone, .hero-art .paper, .hero-art .art-spark {
+    transition: transform 180ms cubic-bezier(.2,.7,.2,1), color 160ms ease,
+      background-color 160ms ease, box-shadow 180ms ease;
+  }
+  .card:hover .tool-icon { transform: translateY(-2px) rotate(-5deg); }
+  .card:hover .card-arrow { transform: translateX(3px); color: var(--accent); }
+  .nav-item:hover svg { transform: scale(1.1); }
+  .keypad button:active, .run:active, .primary:active, .filter:active {
+    transform: scale(.96);
+  }
+  dialog[open] { animation: dialog-appear 180ms cubic-bezier(.2,.7,.2,1); }
+  @keyframes dialog-appear {
+    from { opacity: 0; transform: translateY(8px) scale(.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .dropzone.over { transform: scale(1.015); }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .hero:hover .paper-front { transform: translateY(-5px) rotate(14deg); }
+  .hero:hover .paper-back { transform: translateY(3px) rotate(-19deg); }
+  .hero:hover .art-spark { transform: scale(1.15); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

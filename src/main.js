@@ -492,7 +492,16 @@ function showSection() {
   const isFile = section === 'File Converter';
   filePanel.hidden = !isFile;
   workspace.hidden = isFile;
-  if (isFile) return;
+  const enter = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const panel = isFile ? filePanel : workspace;
+    panel.getAnimations().forEach(animation => animation.cancel());
+    panel.animate([
+      { opacity: 0, transform: 'translateY(8px)' },
+      { opacity: 1, transform: 'translateY(0)' }
+    ], { duration: 230, easing: 'cubic-bezier(.2,.7,.2,1)' });
+  };
+  if (isFile) { enter(); return; }
   workspace.className = 'workspace';
   workspace.replaceChildren();
   if (section === 'Calculator' || section === 'Scientific Calculator') {
@@ -504,6 +513,7 @@ function showSection() {
   } else if (section === 'Notes') {
     mountNotes(workspace);
   }
+  enter();
 }
 showSection();
 render();
