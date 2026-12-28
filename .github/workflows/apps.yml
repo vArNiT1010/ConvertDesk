@@ -58,6 +58,10 @@ jobs:
         run: |
           $p = Start-Process -FilePath "release/${{ matrix.unpacked }}/ConvertDesk.exe" -ArgumentList "--smoke-test" -Wait -PassThru
           if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+      - name: Install and verify Windows shortcuts
+        if: startsWith(matrix.artifact, 'windows-')
+        shell: pwsh
+        run: ./.github/scripts/test-windows-installer.ps1
       - name: Test macOS installer
         if: startsWith(matrix.artifact, 'mac-')
         shell: bash
@@ -139,6 +143,7 @@ jobs:
           path: bundles
       - uses: softprops/action-gh-release@v2
         with:
+          body_path: RELEASE_NOTES.md
           files: |
             bundles/**/*.exe
             bundles/**/*.dmg

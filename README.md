@@ -4,6 +4,17 @@ A downloadable Windows, macOS, Linux and Android utility app with calculators, u
 
 ## App downloads
 
+Open the [latest release](https://github.com/vArNiT1010/ConvertDesk/releases/latest) and expand **Assets**. Choose the file for your device. You do not need Node.js to use the app.
+
+## Installation
+
+- **Windows** — Open the x64 or ARM64 `.exe` and complete setup. Launch ConvertDesk from the Start menu.
+- **macOS** — Open the Apple silicon (arm64) or Intel (x64) DMG. Drag ConvertDesk into Applications, then open it there. The app is not notarized and macOS may block it.
+- **Linux** — Open the matching DEB in your software installer, or enable execution in the AppImage's file properties and open it.
+- **Android** — Open the APK from Downloads and review Android's installation prompt. This is a debug-signed test APK.
+
+Choose x64/amd64/x86_64 for most Intel or AMD computers and ARM64 for ARM devices. See the release page for the full [installation guide](RELEASE_NOTES.md).
+
 GitHub Actions builds Windows x64 and ARM64 installers, macOS DMGs for Apple silicon and Intel, Linux x64 and ARM64 AppImages and Debian packages, and an Android APK. Release builds appear under **Releases** when a version tag is pushed.
 
 Windows and macOS builds are unsigned unless the project owner configures signing. The Android workflow produces a debug-signed APK for testing. A store release requires a separately signed Android release build.
