@@ -1,0 +1,74 @@
+name: Complete ConvertDesk 2.0.1 release
+on:
+  push:
+    branches: [main]
+    paths: [.github/workflows/release-fallback.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mac-arm:
+    runs-on: macos-26-intel
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: v2.0.1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npx electron-builder --mac --arm64 --publish never
+      - name: Verify Apple silicon disk image
+        shell: bash
+        run: |
+          set -euo pipefail
+          dmg="$(find release -maxdepth 1 -name '*.dmg' -print -quit)"
+          test -n "$dmg"
+          mount="$RUNNER_TEMP/convertdesk-arm-dmg"
+          mkdir -p "$mount"
+          hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          file "$mount/ConvertDesk.app/Contents/MacOS/ConvertDesk" | grep arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mac-apple-silicon
+          path: release/*.dmg
+          if-no-files-found: error
+  publish:
+    needs: mac-arm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52234377097
+          github-token: ${{ github.token }}
+          path: bundles
+      - uses: actions/download-artifact@v4
+        with:
+          name: mac-apple-silicon
+          path: bundles/mac-apple-silicon
+      - name: Check required packages
+        shell: bash
+        run: |
+          set -euo pipefail
+          for entry in '2:*.exe' '2:*.dmg' '1:*.apk' '2:*.AppImage' '2:*.deb'; do
+            count="${entry%%:*}"
+            pattern="${entry#*:}"
+            test "$(find bundles -type f -name "$pattern" | wc -l | tr -d ' ')" -eq "$count"
+          done
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v2.0.1
+          files: |
+            bundles/**/*.exe
+            bundles/**/*.dmg
+            bundles/**/*.apk
+            bundles/**/*.AppImage
+            bundles/**/*.deb
+          fail_on_unmatched_files: true
