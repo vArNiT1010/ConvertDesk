@@ -18,6 +18,8 @@ Windows and macOS builds are unsigned unless the project owner configures signin
 
 System, Light, Dark and Midnight themes are available. File tools support search, categories and favorites.
 
+Storage conversion includes decimal and binary units, from bits through petabytes and tebibytes. Data rates are also supported. Mouse users get a lightweight pointer highlight and magnetic hover effect. Touch devices and reduced-motion settings skip the effect.
+
 ## Development
 
 Install Node.js 22.12 or newer, then run

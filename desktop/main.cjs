@@ -21,6 +21,7 @@ const types = {
 async function createWindow() {
   const window = new BrowserWindow({
     width: 1280, height: 850, minWidth: 360, minHeight: 500,
+    ...(process.platform === 'darwin' ? { titleBarStyle: 'hiddenInset', trafficLightPosition: { x: 18, y: 25 } } : {}),
     show: !smokeTest, title: 'ConvertDesk', icon: path.join(app.getAppPath(), 'dist', 'icons', 'icon-512.png')
   });
   await window.loadURL('convertdesk://app/');

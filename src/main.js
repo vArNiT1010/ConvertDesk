@@ -2,6 +2,7 @@ import './style.css';
 import { mountCalculator, mountNotes } from './workspace.js';
 import { extraTools, processExtra } from './converters.js';
 import { isAndroidApp, shareFile } from './download.js';
+import { initMotion } from './motion.js';
 import { PDFDocument, StandardFonts, degrees, rgb } from 'pdf-lib';
 import workerUrl from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 
@@ -61,6 +62,9 @@ function toggleFavorite(id) {
 }
 const sections = [['Calculator','calc'], ['Scientific Calculator','science'], ['Unit Converter','swap'], ['File Converter','file'], ['Notes','notes']];
 const app = document.querySelector('#app');
+if (location.protocol === 'convertdesk:' && navigator.platform.startsWith('Mac')) {
+  document.documentElement.classList.add('mac-desktop');
+}
 app.innerHTML = `
   <header class="topbar">
     <a class="brand" href="./" aria-label="ConvertDesk home"><img class="brandmark" src="./mark.svg" alt="" width="44" height="44">Convert<span>Desk</span></a>
@@ -436,6 +440,12 @@ function openUnits(t, content, embedded = false) {
     Time: { Second: 1, Minute: 60, Hour: 3600, Day: 86400, Week: 604800 },
     Area: { 'Square meter': 1, 'Square kilometer': 1000000, 'Square foot': .09290304, Acre: 4046.8564224, Hectare: 10000 },
     Speed: { 'Meters per second': 1, 'Kilometers per hour': 1 / 3.6, 'Miles per hour': .44704 }
+    ,Storage: { 'Byte (B)': 1, 'Kilobyte (KB)': 1000, 'Megabyte (MB)': 1000000, 'Gigabyte (GB)': 1000000000,
+      'Terabyte (TB)': 1000000000000, 'Petabyte (PB)': 1000000000000000, 'Kibibyte (KiB)': 1024,
+      'Mebibyte (MiB)': 1048576, 'Gibibyte (GiB)': 1073741824, 'Tebibyte (TiB)': 1099511627776,
+      'Bit (b)': .125, 'Kilobit (kb)': 125, 'Megabit (Mb)': 125000, 'Gigabit (Gb)': 125000000 }
+    , 'Data rate': { 'Bits per second': 1, 'Kilobits per second': 1000, 'Megabits per second': 1000000,
+      'Gigabits per second': 1000000000, 'Bytes per second': 8, 'Megabytes per second': 8000000 }
   };
   content.innerHTML = `<div class="dialog-head"><span class="tool-icon ${t.color}">${icon(t.icon, 25)}</span><button class="close" aria-label="Close">${icon('close', 20)}</button></div>
     <h2>Unit Converter</h2><p class="dialog-desc">Convert common measurements instantly.</p>
@@ -497,3 +507,4 @@ function showSection() {
 }
 showSection();
 render();
+initMotion();

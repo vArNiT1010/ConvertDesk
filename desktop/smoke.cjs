@@ -19,6 +19,11 @@ module.exports = async function smoke(window) {
     checks.push('scientific');
     section('Unit Converter');
     check(document.querySelector('#unit-result') || document.querySelector('.unit-result'), 'Unit converter missing');
+    const unitType = document.querySelector('#unit-type');
+    unitType.value = 'Storage'; unitType.dispatchEvent(new Event('change'));
+    const from = document.querySelector('#unit-from'), to = document.querySelector('#unit-to');
+    from.value = 'Gigabyte (GB)'; to.value = 'Megabyte (MB)'; to.dispatchEvent(new Event('change'));
+    check(document.querySelector('.unit-result').textContent.includes('1,000'), 'Storage conversion failed');
     checks.push('units');
     section('File Converter');
     check(document.querySelectorAll('[data-tool]').length === 64, 'File catalog incomplete');
