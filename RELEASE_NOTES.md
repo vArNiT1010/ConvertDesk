@@ -1,4 +1,8 @@
-# ConvertDesk installation guide
+# ConvertDesk 3.0.0
+
+The interface now has translucent panels, glass-like highlights, pointer-following button reflections and parallax artwork. Motion respects reduced-motion settings.
+
+## Installation guide
 
 Download the file for your device from **Assets** below. End users do not need Node.js.
 

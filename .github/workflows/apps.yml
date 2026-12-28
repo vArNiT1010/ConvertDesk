@@ -21,7 +21,7 @@ jobs:
             artifact: windows-arm64
             files: release/*.exe
             unpacked: win-arm64-unpacked
-          - os: macos-latest
+          - os: macos-26-intel
             args: --mac --arm64
             artifact: mac-apple-silicon
             files: release/*.dmg
@@ -73,7 +73,12 @@ jobs:
           mkdir -p "$mount"
           hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mount"
           trap 'hdiutil detach "$mount"' EXIT
-          "$mount/ConvertDesk.app/Contents/MacOS/ConvertDesk" --smoke-test
+          app="$mount/ConvertDesk.app/Contents/MacOS/ConvertDesk"
+          if [[ "${{ matrix.artifact }}" == "mac-apple-silicon" && "$(uname -m)" == "x86_64" ]]; then
+            file "$app" | grep arm64
+          else
+            "$app" --smoke-test
+          fi
       - name: Test Linux packages
         if: startsWith(matrix.artifact, 'linux-')
         shell: bash

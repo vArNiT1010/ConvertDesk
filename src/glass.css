@@ -1,0 +1,148 @@
+:root {
+  --glass-edge: var(--line);
+  --glass-fill: var(--surface);
+  --glass-shadow: #17263818;
+  --glass-glint: #82aaff35;
+}
+@supports (color: color-mix(in srgb, white, black)) {
+ :root {
+  --glass-edge: color-mix(in srgb, var(--ink) 15%, transparent);
+  --glass-fill: color-mix(in srgb, var(--surface) 85%, transparent);
+  --glass-shadow: color-mix(in srgb, var(--ink) 12%, transparent);
+  --glass-glint: color-mix(in srgb, var(--accent) 22%, transparent);
+ }
+}
+
+body {
+  background-color: var(--canvas);
+  background-image: radial-gradient(ellipse at 8% 0%, #68a8ff16, transparent 42%),
+    radial-gradient(ellipse at 95% 18%, #ed8c6914, transparent 38%);
+}
+.topbar {
+  background: radial-gradient(ellipse at 72% -150%, #70b8ff70, transparent 65%),
+    linear-gradient(115deg, #25334a, #17263a 55%, #293b53);
+  border-bottom-color: #ffffff30;
+  box-shadow: inset 0 1px 0 #ffffff25, 0 5px 18px #14263b20;
+  position: relative;
+  z-index: 2;
+}
+.theme-picker select, .top-actions .theme-picker {
+  border-radius: 12px;
+}
+.theme-picker select {
+  background: linear-gradient(160deg, #ffffff24, #ffffff0c), #26384e;
+  border-color: #ffffff38;
+  box-shadow: inset 0 1px 0 #ffffff24;
+}
+.sidebar, .mac-desktop .sidebar {
+  background: linear-gradient(160deg, #ffffff16, transparent 45%), var(--glass-fill);
+  box-shadow: inset -1px 0 0 var(--glass-edge);
+}
+.mac-desktop .topbar {
+  background: radial-gradient(ellipse at 72% -150%, #70b8ff70, transparent 65%),
+    linear-gradient(115deg, #293b56, #182638 55%, #304761);
+}
+.card, .panel, .unit-workspace, .search, dialog, .side-bottom {
+  background-color: var(--glass-fill);
+  background-image: linear-gradient(145deg, #ffffff20, transparent 55%);
+  border-color: var(--glass-edge);
+  box-shadow: inset 0 1px 0 #ffffff30, 0 4px 15px var(--glass-shadow);
+}
+.card, .nav-item, .keypad button, .filter, .subtle, .angle-switch button,
+.history-item, .note-item, .run, .primary, .results a {
+  position: relative;
+}
+.card:hover, .card:focus-visible {
+  background-color: var(--glass-fill);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  box-shadow: inset 0 1px 0 #ffffff65, 0 9px 22px var(--glass-shadow);
+}
+.nav-item.active, .filter.selected, .angle-switch .selected, .note-item.selected {
+  background-image: linear-gradient(150deg, #ffffff30, transparent 70%);
+  box-shadow: inset 0 1px 0 #ffffff38, 0 2px 8px var(--glass-shadow);
+}
+.tool-icon {
+  background-image: linear-gradient(150deg, #ffffff46, transparent 75%);
+  border: 1px solid #ffffff36;
+  box-shadow: inset 0 1px 0 #ffffff40;
+}
+.hero {
+  border: 1px solid #ffffff30;
+  box-shadow: inset 0 1px 0 #ffffff35, 0 12px 26px #152a4126;
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(125deg, #ffffff12, transparent 32%, transparent 72%, #9ccfff19);
+}
+.hero-art .paper {
+  border: 1px solid #ffffff75;
+  box-shadow: inset 0 1px 0 #ffffff85, 0 14px 25px #0d1d3050;
+}
+.workspace-heading {
+  position: relative;
+  isolation: isolate;
+}
+.workspace-heading .eyebrow {
+  display: inline-flex;
+  padding: 5px 10px;
+  border: 1px solid var(--glass-edge);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff35, transparent), var(--glass-fill);
+  box-shadow: inset 0 1px 0 #ffffff45;
+}
+@media (min-width: 850px) {
+  .workspace-heading::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 0;
+    width: 112px;
+    height: 82px;
+    pointer-events: none;
+    border-radius: 48% 52% 55% 45%;
+    border: 1px solid #a5b7d94d;
+    background: radial-gradient(ellipse at 30% 18%, #ffffff85, transparent 34%),
+      linear-gradient(145deg, #8cafff35, #f59b7d24 65%, #ffffff45);
+    box-shadow: inset 0 1px 1px #ffffff70, inset 0 -3px 8px #8aacf52b, 0 8px 20px var(--glass-shadow);
+    transform: rotate(-12deg);
+  }
+}
+@supports (backdrop-filter: blur(10px)) {
+  @media (min-width: 701px) {
+    dialog[open] { backdrop-filter: blur(10px); }
+    .topbar { backdrop-filter: blur(10px); }
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .magnetic-active {
+    position: relative;
+    translate: var(--mx, 0px) var(--my, 0px);
+  }
+  .magnetic-active::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    background: radial-gradient(circle 100px at var(--gx, 50%) var(--gy, 50%),
+      #ffffff45, var(--glass-glint) 32%, transparent 75%);
+    box-shadow: inset 0 1px 0 #ffffff45;
+  }
+  .hero-art .paper-front {
+    translate: var(--parallax-x, 0px) var(--parallax-y, 0px);
+    transition: translate 180ms ease-out;
+  }
+  .hero-art .paper-back {
+    translate: calc(var(--parallax-x, 0px) * -.6) calc(var(--parallax-y, 0px) * -.6);
+    transition: translate 220ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .magnetic-active, .hero-art .paper { translate: none !important; }
+}
+@media (forced-colors: active) {
+  .card, .panel, .unit-workspace, .search, dialog { border: 1px solid CanvasText; }
+}

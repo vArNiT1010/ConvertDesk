@@ -27,7 +27,7 @@ Windows and macOS builds are unsigned unless the project owner configures signin
 - File Converter with PDF, image, document, spreadsheet, data, audio and archive tools
 - Notes with local autosave and export
 
-System, Light, Dark and Midnight themes are available. File tools support search, categories and favorites.
+System, Light, Dark and Midnight themes are available. File tools support search, categories and favorites. The interface uses translucent panels, glass-like highlights, pointer reflections and subtle parallax artwork.
 
 The interface includes brief section transitions, pointer highlights and button feedback. Reduced-motion preferences are respected. Narrow screens use a single-column tool list.
 

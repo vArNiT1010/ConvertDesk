@@ -2,6 +2,25 @@ export function initMotion() {
   const enabled = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
   const selector = 'button, .brand, .results a';
   let current = null, frame = 0, point = null;
+  let hero = null, heroFrame = 0, heroPoint = null;
+  function resetHero() {
+    if (heroFrame) cancelAnimationFrame(heroFrame);
+    heroFrame = 0; heroPoint = null;
+    if (hero) {
+      hero.style.removeProperty('--parallax-x');
+      hero.style.removeProperty('--parallax-y');
+    }
+    hero = null;
+  }
+  function paintHero() {
+    heroFrame = 0;
+    if (!hero || !heroPoint || !hero.isConnected) { resetHero(); return; }
+    const rect = hero.getBoundingClientRect();
+    const x = Math.max(-1, Math.min(1, (heroPoint.x - rect.left) / Math.max(1, rect.width) * 2 - 1));
+    const y = Math.max(-1, Math.min(1, (heroPoint.y - rect.top) / Math.max(1, rect.height) * 2 - 1));
+    hero.style.setProperty('--parallax-x', (x * 9).toFixed(1) + 'px');
+    hero.style.setProperty('--parallax-y', (y * 7).toFixed(1) + 'px');
+  }
   function reset() {
     if (frame) cancelAnimationFrame(frame);
     frame = 0; point = null;
@@ -27,6 +46,12 @@ export function initMotion() {
   }
   document.addEventListener('pointermove', event => {
     if (!enabled.matches || event.pointerType !== 'mouse') return;
+    const nextHero = event.target.closest('.hero');
+    if (nextHero !== hero) { resetHero(); hero = nextHero; }
+    if (hero) {
+      heroPoint = { x: event.clientX, y: event.clientY };
+      if (!heroFrame) heroFrame = requestAnimationFrame(paintHero);
+    }
     const target = event.target.closest(selector);
     if (target !== current) { reset(); current = target; }
     if (!current) return;
@@ -35,7 +60,9 @@ export function initMotion() {
   }, { passive: true });
   document.addEventListener('pointerout', event => {
     if (current && (!(event.relatedTarget instanceof Node) || !current.contains(event.relatedTarget))) reset();
+    if (hero && (!(event.relatedTarget instanceof Node) || !hero.contains(event.relatedTarget))) resetHero();
   });
-  window.addEventListener('blur', reset);
-  enabled.addEventListener('change', reset);
+  const resetAll = () => { reset(); resetHero(); };
+  window.addEventListener('blur', resetAll);
+  enabled.addEventListener('change', resetAll);
 }

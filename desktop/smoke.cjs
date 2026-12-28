@@ -15,6 +15,9 @@ module.exports = async function smoke(window) {
     };
     check(document.querySelectorAll('[data-section]').length === 5, 'Expected five sections');
     section('Calculator');
+    const panel = document.querySelector('.calculator.panel');
+    check(panel && getComputedStyle(panel).backgroundImage.includes('linear-gradient'), 'Glass styling missing');
+    checks.push('glass styling');
     const input = document.querySelector('#expression');
     input.value = '2+3*4'; input.dispatchEvent(new Event('input'));
     check(document.querySelector('#calc-result').textContent.includes('14'), 'Arithmetic failed');
