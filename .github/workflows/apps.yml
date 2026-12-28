@@ -19,7 +19,7 @@ jobs:
             args: --mac --arm64
             artifact: mac-apple-silicon
             files: release/*.dmg
-          - os: macos-latest
+          - os: macos-15-intel
             args: --mac --x64
             artifact: mac-intel
             files: release/*.dmg
@@ -40,6 +40,18 @@ jobs:
         run: |
           $p = Start-Process -FilePath "release/win-unpacked/ConvertDesk.exe" -ArgumentList "--smoke-test" -Wait -PassThru
           if ($p.ExitCode -ne 0) { exit $p.ExitCode }
+      - name: Test macOS installer
+        if: startsWith(matrix.artifact, 'mac-')
+        shell: bash
+        run: |
+          set -euo pipefail
+          dmg="$(find release -maxdepth 1 -name '*.dmg' -print -quit)"
+          test -n "$dmg"
+          mount="$RUNNER_TEMP/convertdesk-dmg"
+          mkdir -p "$mount"
+          hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mount"
+          trap 'hdiutil detach "$mount"' EXIT
+          "$mount/ConvertDesk.app/Contents/MacOS/ConvertDesk" --smoke-test
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
@@ -64,6 +76,13 @@ jobs:
       - run: npm run android:sync
       - run: bash gradlew assembleDebug
         working-directory: android
+      - name: Run Android app tests on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          target: google_apis
+          script: cd android && bash gradlew connectedDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
