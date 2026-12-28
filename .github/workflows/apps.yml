@@ -69,8 +69,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 21
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "platforms;android-37"
+      - name: Install required Android platform
+        run: |
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
+          if [ ! -d "$ANDROID_HOME/platforms/android-37" ]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37"
+          fi
       - run: npm ci
       - run: npm test
       - run: npm run android:sync
@@ -81,7 +85,7 @@ jobs:
         with:
           api-level: 35
           arch: x86_64
-          target: google_apis
+          target: default
           script: cd android && bash gradlew connectedDebugAndroidTest
       - uses: actions/upload-artifact@v4
         with:
