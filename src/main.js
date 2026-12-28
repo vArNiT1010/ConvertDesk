@@ -100,7 +100,7 @@ app.innerHTML = `
       <div id="file-filters" class="file-filters" aria-label="File tool categories"></div>
       <div id="cards" class="cards"></div>
       </section>
-      <footer>ConvertDesk <span>•</span> Free browser utilities</footer>
+      <footer>ConvertDesk <span>•</span> Local utilities</footer>
     </main>
   </div>
   <dialog id="tool-dialog"><div id="dialog-content"></div></dialog>`;
@@ -145,13 +145,17 @@ nav.addEventListener('click', e => {
   const button = e.target.closest('[data-section]');
   if (!button) return;
   section = button.dataset.section; showSection(); render();
+  nav.querySelector('.active')?.focus({ preventScroll: true });
 });
 document.querySelector('#mobile-section').addEventListener('change', e => {
   section = e.target.value; showSection(); render();
 });
 document.querySelector('#file-filters').addEventListener('click', e => {
   const button = e.target.closest('[data-category]');
-  if (button) { category = button.dataset.category; render(); }
+  if (button) {
+    category = button.dataset.category; render();
+    document.querySelector('#file-filters .selected')?.focus({ preventScroll: true });
+  }
 });
 document.querySelector('#search').addEventListener('input', e => { query = e.target.value.trim().toLowerCase(); render(); });
 document.addEventListener('keydown', e => {
@@ -495,6 +499,7 @@ function showSection() {
   const enter = () => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const panel = isFile ? filePanel : workspace;
+    if (!panel.animate || !panel.getAnimations) return;
     panel.getAnimations().forEach(animation => animation.cancel());
     panel.animate([
       { opacity: 0, transform: 'translateY(8px)' },

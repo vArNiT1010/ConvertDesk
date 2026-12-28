@@ -1,4 +1,4 @@
-name: Build desktop and Android apps
+name: Build ConvertDesk apps
 on:
   workflow_dispatch:
   push:
@@ -29,6 +29,18 @@ jobs:
             args: --mac --x64
             artifact: mac-intel
             files: release/*.dmg
+          - os: ubuntu-latest
+            args: --linux --x64
+            artifact: linux-x64
+            files: |
+              release/*.AppImage
+              release/*.deb
+          - os: ubuntu-24.04-arm
+            args: --linux --arm64
+            artifact: linux-arm64
+            files: |
+              release/*.AppImage
+              release/*.deb
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -58,6 +70,22 @@ jobs:
           hdiutil attach "$dmg" -nobrowse -readonly -mountpoint "$mount"
           trap 'hdiutil detach "$mount"' EXIT
           "$mount/ConvertDesk.app/Contents/MacOS/ConvertDesk" --smoke-test
+      - name: Test Linux packages
+        if: startsWith(matrix.artifact, 'linux-')
+        shell: bash
+        run: |
+          set -euo pipefail
+          image="$(realpath "$(find release -maxdepth 1 -name '*.AppImage' -print -quit)")"
+          deb="$(realpath "$(find release -maxdepth 1 -name '*.deb' -print -quit)")"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          chmod +x "$image"
+          (cd "$tmp" && "$image" --appimage-extract >/dev/null)
+          dpkg-deb -x "$deb" "$tmp/deb"
+          deb_app="$(find "$tmp/deb/opt" -type f -name convertdesk -print -quit)"
+          test -n "$deb_app"
+          xvfb-run -a "$tmp/squashfs-root/convertdesk" --smoke-test
+          xvfb-run -a "$deb_app" --smoke-test
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
@@ -84,19 +112,17 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run android:sync
-      - run: bash gradlew assembleDebug
+      - run: bash gradlew assembleDebug assembleDebugAndroidTest testDebugUnitTest
         working-directory: android
-      - name: Run Android app tests on emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 35
-          arch: x86_64
-          target: default
-          script: cd android && bash gradlew connectedDebugAndroidTest
+      - name: Name Android APK
+        shell: bash
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "ConvertDesk-${version}-android.apk"
       - uses: actions/upload-artifact@v4
         with:
           name: android-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          path: ConvertDesk-*.apk
           if-no-files-found: error
   release:
     if: startsWith(github.ref, 'refs/tags/v')
@@ -114,4 +140,6 @@ jobs:
             bundles/**/*.exe
             bundles/**/*.dmg
             bundles/**/*.apk
+            bundles/**/*.AppImage
+            bundles/**/*.deb
           fail_on_unmatched_files: true

@@ -244,4 +244,30 @@ body, :root { background: var(--canvas); color: var(--ink); }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+  .card:hover, .card:hover .tool-icon, .card:hover .card-arrow { transform: none; }
+}
+
+.nav-item { position: relative; }
+.nav-item.active::before {
+  content: ""; position: absolute; left: 0; top: 25%; bottom: 25%;
+  width: 3px; border-radius: 4px; background: var(--accent);
+}
+.panel, .unit-workspace, .card { box-shadow: 0 2px 8px #1e30400a; }
+.workspace-heading .eyebrow { color: var(--accent); }
+.search:focus-within, .unit-fields input:focus-visible, .unit-fields select:focus-visible {
+  border-color: var(--accent);
+}
+.mac-desktop .sidebar {
+  background: linear-gradient(165deg, var(--surface), var(--canvas));
+}
+@media (max-width: 480px) {
+  .cards { grid-template-columns: minmax(0, 1fr); }
+  .card { min-height: 125px; }
+  .card strong { margin-top: 9px; }
+  .card .tag { margin-top: 7px; }
+  .unit-workspace { padding: 15px; }
+  .hero-copy { max-width: 80%; }
+}
+@media (forced-colors: active) {
+  .nav-item.active, .filter.selected, .angle-switch .selected { outline: 1px solid Highlight; }
 }

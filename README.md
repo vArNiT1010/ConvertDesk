@@ -1,10 +1,10 @@
 # ConvertDesk
 
-A downloadable Windows, macOS and Android utility app with calculators, unit conversion, notes and 64 file tools. Processing takes place on the device.
+A downloadable Windows, macOS, Linux and Android utility app with calculators, unit conversion, notes and 64 file tools. Processing takes place on the device.
 
 ## App downloads
 
-GitHub Actions builds Windows x64 and ARM64 installers, macOS DMGs for Apple silicon and Intel, and an Android APK. Release builds appear under **Releases** when a version tag is pushed.
+GitHub Actions builds Windows x64 and ARM64 installers, macOS DMGs for Apple silicon and Intel, Linux x64 and ARM64 AppImages and Debian packages, and an Android APK. Release builds appear under **Releases** when a version tag is pushed.
 
 Windows and macOS builds are unsigned unless the project owner configures signing. The Android workflow produces a debug-signed APK for testing. A store release requires a separately signed Android release build.
 
@@ -17,6 +17,8 @@ Windows and macOS builds are unsigned unless the project owner configures signin
 - Notes with local autosave and export
 
 System, Light, Dark and Midnight themes are available. File tools support search, categories and favorites.
+
+The interface includes brief section transitions, pointer highlights and button feedback. Reduced-motion preferences are respected. Narrow screens use a single-column tool list.
 
 Storage conversion includes decimal and binary units, from bits through petabytes and tebibytes. Data rates are also supported. Mouse users get a lightweight pointer highlight and magnetic hover effect. Touch devices and reduced-motion settings skip the effect.
 
@@ -46,6 +48,12 @@ On macOS
 npm run package:mac
 ~~~
 
+On Linux
+
+~~~sh
+npm run package:linux
+~~~
+
 Install Android Studio and the Android SDK, then run
 
 ~~~sh
@@ -56,7 +64,9 @@ Open the `android` folder in Android Studio to build and run the Android app. Fo
 
 ## GitHub releases
 
-Push the project to a GitHub repository, including `.github/workflows/apps.yml`. Run **Build desktop and Android apps** in the Actions tab to create test artifacts. To create a GitHub Release, push a version tag such as `v1.0.0`. The workflow builds and attaches the installers and APK.
+Push the project to a GitHub repository, including `.github/workflows/apps.yml`. Run **Build ConvertDesk apps** in the Actions tab to create test artifacts. To create a GitHub Release, push a version tag such as `v2.0.0`. The workflow builds and attaches the installers and APK.
+
+The release workflow compiles Android instrumentation tests and runs local unit tests. Run **Android emulator checks** separately in Actions to execute the instrumentation tests on an emulator. Hosted emulator boot may time out.
 
 ## Conversion limits
 
