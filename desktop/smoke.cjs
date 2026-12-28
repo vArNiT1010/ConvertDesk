@@ -2,6 +2,13 @@ module.exports = async function smoke(window) {
   return window.webContents.executeJavaScript(`(async () => {
     const check = (ok, message) => { if (!ok) throw new Error(message); };
     const checks = [];
+    const generated = new Map();
+    const createUrl = URL.createObjectURL.bind(URL);
+    URL.createObjectURL = blob => {
+      const url = createUrl(blob);
+      generated.set(url, blob);
+      return url;
+    };
     const section = name => {
       const button = [...document.querySelectorAll('[data-section]')].find(b => b.dataset.section === name);
       check(button, 'Missing section: ' + name); button.click();
@@ -47,7 +54,9 @@ module.exports = async function smoke(window) {
         await new Promise(resolve => setTimeout(resolve, 30));
       }
       check(link, 'Conversion timed out: ' + id);
-      const blob = await (await fetch(link.href)).blob();
+      const blob = generated.get(link.href);
+      check(blob, 'Missing generated file: ' + id);
+      generated.delete(link.href);
       const result = new File([blob], link.download, { type: blob.type });
       document.querySelector('dialog .close').click();
       return result;
