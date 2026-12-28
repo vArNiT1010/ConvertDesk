@@ -1,0 +1,26 @@
+name: Update published release guide
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/update-release-notes.yml
+      - RELEASE_NOTES.md
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update existing release description
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag does not exist yet; the tag workflow will publish its guide."
+            exit 0
+          fi
+          gh release edit "$tag" --notes-file RELEASE_NOTES.md
