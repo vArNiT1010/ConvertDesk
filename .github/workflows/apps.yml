@@ -13,13 +13,19 @@ jobs:
         include:
           - os: windows-latest
             args: --win --x64
-            artifact: windows
+            artifact: windows-x64
             files: release/*.exe
+            unpacked: win-unpacked
+          - os: windows-11-arm
+            args: --win --arm64
+            artifact: windows-arm64
+            files: release/*.exe
+            unpacked: win-arm64-unpacked
           - os: macos-latest
             args: --mac --arm64
             artifact: mac-apple-silicon
             files: release/*.dmg
-          - os: macos-15-intel
+          - os: macos-26-intel
             args: --mac --x64
             artifact: mac-intel
             files: release/*.dmg
@@ -35,10 +41,10 @@ jobs:
       - run: npm run build
       - run: npx electron-builder ${{ matrix.args }} --publish never
       - name: Smoke-test Windows package
-        if: matrix.artifact == 'windows'
+        if: startsWith(matrix.artifact, 'windows-')
         shell: pwsh
         run: |
-          $p = Start-Process -FilePath "release/win-unpacked/ConvertDesk.exe" -ArgumentList "--smoke-test" -Wait -PassThru
+          $p = Start-Process -FilePath "release/${{ matrix.unpacked }}/ConvertDesk.exe" -ArgumentList "--smoke-test" -Wait -PassThru
           if ($p.ExitCode -ne 0) { exit $p.ExitCode }
       - name: Test macOS installer
         if: startsWith(matrix.artifact, 'mac-')

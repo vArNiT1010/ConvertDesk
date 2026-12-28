@@ -4,7 +4,7 @@ A downloadable Windows, macOS and Android utility app with calculators, unit con
 
 ## App downloads
 
-GitHub Actions builds a Windows installer, macOS DMGs for Apple silicon and Intel, and an Android APK. Release builds appear under **Releases** when a version tag is pushed.
+GitHub Actions builds Windows x64 and ARM64 installers, macOS DMGs for Apple silicon and Intel, and an Android APK. Release builds appear under **Releases** when a version tag is pushed.
 
 Windows and macOS builds are unsigned unless the project owner configures signing. The Android workflow produces a debug-signed APK for testing. A store release requires a separately signed Android release build.
 

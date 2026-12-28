@@ -66,8 +66,11 @@ module.exports = async function smoke(window) {
     check(document.querySelector('#note-content'), 'Note editor missing');
     checks.push('notes');
     const theme = document.querySelector('#theme');
-    theme.value = 'midnight'; theme.dispatchEvent(new Event('change'));
-    check(document.documentElement.dataset.theme === 'midnight', 'Theme failed');
+    for (const choice of ['light', 'dark', 'system', 'midnight']) {
+      theme.value = choice; theme.dispatchEvent(new Event('change'));
+      check(document.documentElement.dataset.theme === choice, 'Theme failed: ' + choice);
+      check(localStorage.getItem('convertdesk-theme') === choice, 'Theme preference was not saved');
+    }
     checks.push('theme');
     return checks;
   })()`);

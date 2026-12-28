@@ -19,6 +19,9 @@ public class WorkspaceTest {
             "if(!input) return false;" +
             "input.value = '2+3*4'; input.dispatchEvent(new Event('input'));" +
             "if(!document.querySelector('#calc-result').textContent.includes('14')) return false;" +
+            "const theme = document.querySelector('#theme');" +
+            "for(const choice of ['light','dark']) { theme.value = choice; theme.dispatchEvent(new Event('change'));" +
+            "if(document.documentElement.dataset.theme !== choice) return false; }" +
             "Array.from(document.querySelectorAll('[data-section]')).find(b => b.dataset.section === 'File Converter').click();" +
             "return document.querySelectorAll('[data-tool]').length === 64;" +
             "})()";
