@@ -1,6 +1,6 @@
 {
   "name": "convert-desk",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Desktop and Android workspace for file conversion, calculations and notes",
   "author": "ConvertDesk contributors",
   "private": true,
@@ -19,10 +19,10 @@
   },
   "dependencies": {
     "@breezystack/lamejs": "^1.2.7",
-    "@capacitor/android": "^9.2.1",
-    "@capacitor/core": "^9.2.1",
-    "@capacitor/filesystem": "^9.0.0",
-    "@capacitor/share": "^9.0.3",
+    "@capacitor/android": "^8.7.2",
+    "@capacitor/core": "^8.7.2",
+    "@capacitor/filesystem": "^8.1.7",
+    "@capacitor/share": "^8.0.4",
     "exceljs": "^4.4.0",
     "jszip": "^3.10.2",
     "mammoth": "^1.13.1",
@@ -33,7 +33,7 @@
     "yaml": "^2.9.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.1",
+    "@capacitor/cli": "^8.7.2",
     "@napi-rs/canvas": "^1.2.1",
     "electron": "^45.8.2",
     "electron-builder": "^26.18.0",
