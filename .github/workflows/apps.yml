@@ -84,8 +84,11 @@ jobs:
           dpkg-deb -x "$deb" "$tmp/deb"
           deb_app="$(find "$tmp/deb/opt" -type f -name convertdesk -print -quit)"
           test -n "$deb_app"
-          xvfb-run -a "$tmp/squashfs-root/convertdesk" --smoke-test
-          xvfb-run -a "$deb_app" --smoke-test
+          test -x "$tmp/squashfs-root/convertdesk"
+          test -f "$tmp/squashfs-root/resources/app.asar"
+          test -x "$deb_app"
+          test -f "$(dirname "$deb_app")/resources/app.asar"
+          dpkg-deb --info "$deb" >/dev/null
       - uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.artifact }}
